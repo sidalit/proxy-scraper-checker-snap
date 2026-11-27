@@ -1,0 +1,52 @@
+name: proxy-scraper-checker
+base: core26
+version: '4210'
+title: Proxy Scraper Checker
+icon: snap/gui/proxy-scraper-checker.png
+summary: Collect and validate HTTP and SOCKS proxy lists
+description: |
+  Collect HTTP, SOCKS4 and SOCKS5 proxies from configured sources and
+  save the results as JSON or plain text. The Rust CLI includes a terminal
+  interface when run interactively.
+license: MIT
+grade: stable
+confinement: strict
+website: https://github.com/monosans/proxy-scraper-checker
+source-code:
+  - https://github.com/monosans/proxy-scraper-checker
+  - https://github.com/sidalit/proxy-scraper-checker-snap
+issues:
+  - https://github.com/monosans/proxy-scraper-checker/issues
+  - https://github.com/sidalit/proxy-scraper-checker-snap/issues
+contact: https://github.com/sidalit/proxy-scraper-checker-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  proxy-scraper-checker:
+    command: bin/proxy-scraper-checker
+    environment:
+      XDG_CACHE_HOME: $SNAP_USER_COMMON/.cache
+    plugs:
+      - home
+      - network
+
+parts:
+  proxy-scraper-checker:
+    plugin: rust
+    source: https://github.com/monosans/proxy-scraper-checker.git
+    source-tag: build-$SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+    rust-channel: beta
+    rust-features:
+      - tui
+    build-packages:
+      - build-essential
+      - cmake
+      - pkg-config
+    override-build: |
+      craftctl default
+      install -Dm644 config.toml "$CRAFT_PART_INSTALL/share/proxy-scraper-checker/config.toml"
+      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/share/doc/proxy-scraper-checker/LICENSE"
