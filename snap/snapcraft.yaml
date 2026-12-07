@@ -1,6 +1,6 @@
 name: proxy-scraper-checker
 base: core26
-version: '4246'
+version: '4257'
 title: Proxy Scraper Checker
 icon: snap/gui/proxy-scraper-checker.png
 summary: Collect and validate HTTP and SOCKS proxy lists
