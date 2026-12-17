@@ -12,7 +12,7 @@
 [![Maintainer: sidaliteir](https://img.shields.io/badge/Maintainer-sidaliteir-2C8C3C?logo=snapcraft&logoColor=white)](https://snapcraft.io/publisher/sidaliteir)
 ![Architectures: amd64 and arm64](https://img.shields.io/badge/Architectures-amd64%20%7C%20arm64-2C8C3C?logo=linux&logoColor=white)
 
-[Getting Started](#getting-started) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
+[Getting Started](#getting-started) · [Configure](#configure) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
 
 Unofficial snap packaging for [Proxy Scraper Checker](https://github.com/monosans/proxy-scraper-checker), a terminal tool for collecting and checking HTTP and SOCKS proxy lists.
 
@@ -36,6 +36,10 @@ cd ~/proxy-checks
 cp /snap/proxy-scraper-checker/current/share/proxy-scraper-checker/config.toml .
 proxy-scraper-checker
 ```
+
+## Configure
+
+There are no `snap set` options.
 
 ## Limitations
 
