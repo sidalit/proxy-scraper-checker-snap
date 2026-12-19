@@ -2,12 +2,26 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "assignees": ["sidalit"],
   "extends": ["github>sidalit/snap-automation#v1.3.0"],
+  "customManagers": [
+    {
+      "customType": "jsonata",
+      "fileFormat": "yaml",
+      "managerFilePatterns": ["snap/snapcraft.yaml"],
+      "matchStrings": ["$.{'currentValue': version, 'currentDigest': parts.`proxy-scraper-checker`.`source-commit`}"],
+      "depNameTemplate": "monosans/proxy-scraper-checker",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^build-(?<version>[0-9]+(?:\\.[0-9]+)?)$",
+      "versioningTemplate": "semver-coerced"
+    }
+  ],
   "packageRules": [
     {
       "matchDepNames": ["upstream"],
-      "overridePackageName": "monosans/proxy-scraper-checker",
-      "extractVersion": "^build-(?<version>[0-9]+)$",
-      "versioning": "semver-coerced"
+      "enabled": false
+    },
+    {
+      "matchDepNames": ["monosans/proxy-scraper-checker"],
+      "automerge": true
     }
   ]
 }

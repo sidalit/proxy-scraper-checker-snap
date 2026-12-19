@@ -37,7 +37,8 @@ parts:
   proxy-scraper-checker:
     plugin: rust
     source: https://github.com/monosans/proxy-scraper-checker.git
-    source-tag: build-$SNAPCRAFT_PROJECT_VERSION
+    # Upstream deletes the previous build tag on each release.
+    source-commit: 8aea8b9bf1c0ac7de0a18868d75d8adf88ec5cd5
     source-depth: 1
     rust-channel: beta
     rust-features:
