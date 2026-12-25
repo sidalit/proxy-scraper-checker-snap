@@ -5,9 +5,23 @@ title: Proxy Scraper Checker
 icon: snap/gui/proxy-scraper-checker.png
 summary: Collect and validate HTTP and SOCKS proxy lists
 description: |
-  Collect HTTP, SOCKS4 and SOCKS5 proxies from configured sources and
-  save the results as JSON or plain text. The Rust CLI includes a terminal
-  interface when run interactively.
+  Proxy Scraper Checker collects HTTP, SOCKS4 and SOCKS5 proxies from
+  configured sources, checks them and saves the results as JSON or plain text.
+  It shows a terminal interface when run interactively.
+
+  **Getting started**
+
+  Copy the default configuration into a folder and review its sources and
+  output settings. Then run the checker from that folder:
+
+     mkdir -p ~/proxy-checks
+     cd ~/proxy-checks
+     cp /snap/proxy-scraper-checker/current/share/proxy-scraper-checker/config.toml .
+     proxy-scraper-checker
+
+  **Access**
+
+  Proxy Scraper Checker can use files in your home directory.
 license: MIT
 grade: stable
 confinement: strict
