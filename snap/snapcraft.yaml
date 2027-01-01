@@ -1,6 +1,6 @@
 name: proxy-scraper-checker
 base: core26
-version: '4669'
+version: '4691'
 title: Proxy Scraper Checker
 icon: snap/gui/proxy-scraper-checker.png
 summary: Collect and validate HTTP and SOCKS proxy lists
@@ -52,7 +52,7 @@ parts:
     plugin: rust
     source: https://github.com/monosans/proxy-scraper-checker.git
     # Upstream deletes the previous build tag on each release.
-    source-commit: 08268cb231f6a9cd5a77762165a9a966435d3c52
+    source-commit: ad79bd6769848988042d893dbecd4ccf4f5f7a35
     source-depth: 1
     rust-channel: beta
     rust-features:
